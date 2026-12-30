@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #172b45;
+  --color-sun: #f5b51b;
+  --color-mist: #f3f4f6;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(23 43 69 / 0.06), 0 6px 16px -8px rgb(23 43 69 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(23 43 69 / 0.06), 0 24px 40px -16px rgb(23 43 69 / 0.32);
+  --shadow-bar: 0 12px 28px -14px rgb(0 0 0 / 0.55);
+
+  --ease-tape: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-navy);
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-navy);
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Archivo en su ancho condensado: la voz de los rótulos, precios y botones. */
+@utility font-rotulo {
+  font-stretch: 75%;
+  word-spacing: 0.1em;
+  font-variation-settings: "wdth" 75;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Marcas de flexómetro: larga cada 80px, media a 40px y corta cada 8px. */
+@utility tape-ticks {
+  background-color: var(--color-sun);
+  background-image:
+    linear-gradient(90deg, var(--color-navy) 2px, transparent 2px),
+    linear-gradient(90deg, var(--color-navy) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--color-navy) 1px, transparent 1px);
+  background-size:
+    80px 100%,
+    40px 45%,
+    8px 26%;
+  background-repeat: repeat-x;
+}
+
+/* Trama de tablero perforado, para fondos azules. */
+@utility pegboard {
+  background-color: var(--color-navy);
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 2px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+/* translateX mueve la cinta entera, así la uña metálica va siempre en la punta. */
+@utility tape-extend {
+  animation: tape-extend 1.5s var(--ease-tape) 0.35s both;
+}
+
+@keyframes tape-extend {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
